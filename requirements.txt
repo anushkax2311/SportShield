@@ -1,0 +1,9 @@
+imagehash
+Pillow
+opencv-python-headless
+google-api-python-client
+requests
+faiss-cpu
+streamlit
+numpy
+yt-dlp
