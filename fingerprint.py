@@ -34,6 +34,27 @@ def save_fingerprint(asset_id, asset_type, hashes, owner="SportsCo"):
     with open(f"db/{asset_id}.json", "w") as f:
         json.dump(record, f)
     print(f"Saved fingerprint for {asset_id}")
+    
+#deep video fingerprinting
+# Add this to fingerprint.py
+def fingerprint_video_deep(path, sample_every=2):
+    """Download and fingerprint actual video frames, not just thumbnail"""
+    import subprocess, tempfile
+
+    # Download first 60 seconds using yt-dlp
+    with tempfile.TemporaryDirectory() as tmpdir:
+        out_path = f"{tmpdir}/video.mp4"
+        subprocess.run([
+            "yt-dlp",
+            "--download-sections", "*0-60",
+            "-o", out_path,
+            path
+        ], capture_output=True)
+
+        if not os.path.exists(out_path):
+            return []
+
+        return fingerprint_video(out_path, sample_every=sample_every * 30)
 
 if __name__ == "__main__":
     # Quick test
